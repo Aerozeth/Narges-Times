@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4ecdc">
+    <title>روزنامه‌ی ۲۸ آذر • ویژه‌نامه‌ی ۱۹ سالگی نرگس سیفی 📰</title>
+    <!-- پیش‌نمایش شیک هنگام ارسال لینک در تلگرام -->
+    <meta property="og:title" content="فوری: ویژه‌نامه‌ی ۲۸ آذر منتشر شد! 📰✨">
+    <meta property="og:description" content="شماره‌ی اختصاصیِ روزنامه‌ی نرگس‌تایمز به مناسبت ۱۹ سالگیِ نرگس سیفی">
+    <meta property="og:type" content="website">
+
+    <!-- فونت‌های مطبوعاتی فارسی: وزیرمتن برای متن + لاله‌زار برای تیترهای درشت روزنامه -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- کتابخانه سبک برای ذخیره روزنامه به عنوان عکس پوستر (با جایگزین چاپ PDF) -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+    <style>
+        :root {
+            --paper-bg: #f5eedf;
+            --paper-card: #efe5d0;
+            --ink: #1c1917;
+            --ink-soft: #44403c;
+            --ink-muted: #78716c;
+            --crimson: #8f1d38;
+            --gold: #9a6b16;
+            --rule: rgba(28, 25, 23, 0.78);
+            --rule-soft: rgba(28, 25, 23, 0.24);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #29231d;
+            background-image:
+                radial-gradient(circle at 20% 10%, rgba(168, 128, 72, 0.16), transparent 45%),
+                radial-gradient(circle at 80% 90%, rgba(143, 29, 56, 0.14), transparent 45%);
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-headline {
+            font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+            letter-spacing: 0;
+        }
+
+        /* بافت واقعیِ کاغذ روزنامه‌ی کرم */
+        .newsprint {
+            background-color: var(--paper-bg);
+            background-image:
+                radial-gradient(rgba(120, 96, 60, 0.065) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255, 252, 244, 0.55) 0%, rgba(235, 223, 198, 0.35) 100%);
+            background-size: 16px 16px, 100% 100%;
+            box-shadow:
+                0 28px 65px rgba(0, 0, 0, 0.52),
+                0 2px 10px rgba(0, 0, 0, 0.25),
+                inset 0 0 80px rgba(154, 118, 66, 0.12);
+            position: relative;
+        }
+
+        /* خطوطِ دوگانه‌ی اصیلِ مطبوعاتی */
+        .double-rule-top {
+            border-top: 3px solid var(--ink);
+            box-shadow: inset 0 4px 0 -2px var(--paper-bg), inset 0 5px 0 -2px var(--ink);
+            padding-top: 8px;
+        }
+
+        .double-rule-both {
+            border-top: 3px solid var(--ink);
+            border-bottom: 3px solid var(--ink);
+            position: relative;
+        }
+        .double-rule-both::before,
+        .double-rule-both::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--ink);
+        }
+        .double-rule-both::before { top: 3px; }
+        .double-rule-both::after { bottom: 3px; }
+
+        /* حاشیه‌ی ستون‌ها در دسکتاپ */
+        @media (min-width: 768px) {
+            .col-rule-left {
+                border-left: 1px solid var(--rule-soft);
+                padding-left: 1.4rem;
+            }
+            .col-rule-right {
+                border-right: 1px solid var(--rule-soft);
+                padding-right: 1.4rem;
+            }
+        }
+
+        /* فیلتر عکس مطبوعاتی کلاسیک */
+        .photo-vintage {
+            filter: sepia(26%) contrast(1.06) brightness(0.98) saturate(0.84);
+        }
+        .photo-bw {
+            filter: grayscale(100%) contrast(1.12) brightness(1.02);
+        }
+
+        /* کوپن قیچی‌کردنی روزنامه */
+        .clip-coupon {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(154, 107, 22, 0.04),
+                rgba(154, 107, 22, 0.04) 8px,
+                transparent 8px,
+                transparent 16px
+            );
+            border: 2px dashed var(--crimson);
+        }
+
+        /* مُهرِ قرمزِ تاییدِ صاحبِ روزنامه */
+        @keyframes stampSlam {
+            0% {
+                opacity: 0;
+                transform: rotate(-10deg) scale(2.1);
+            }
+            65% {
+                opacity: 1;
+                transform: rotate(-5deg) scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: rotate(-5deg) scale(1);
+            }
+        }
+
+        .ink-stamp {
+            border: 3px solid var(--crimson);
+            color: var(--crimson);
+            background: rgba(253, 248, 238, 0.96);
+            box-shadow:
+                0 6px 18px rgba(143, 29, 56, 0.18),
+                inset 0 0 0 2px #fdf8ee,
+                inset 0 0 0 3.5px var(--crimson);
+            transform: rotate(-5deg);
+        }
+
+        .ink-stamp.stamped {
+            animation: stampSlam 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* انیمیشن نرمِ تغییرِ فال */
+        @keyframes fortuneFade {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .fortune-anim {
+            animation: fortuneFade 0.35s ease forwards;
+        }
+
+        /* نوار ابزار شناور بالای صفحه */
+        .toolbar-pill {
+            background: rgba(28, 25, 23, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 238, 223, 0.22);
+        }
+
+        /* استایل چاپ و ذخیره تمیز PDF */
+        @media print {
+            body {
+                background: #f5eedf !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .newsprint {
+                box-shadow: none !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="py-4 sm:py-8 px-2.5 sm:px-5">
+
+    <!-- ==================== نوار ابزارِ بالای صفحه (در چاپ و پوستر مخفی می‌شه) ==================== -->
+    <div class="no-print max-w-4xl mx-auto mb-3.5 flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="inline-flex items-center gap-2 text-xs text-[#e7dcc7]">
+            <span class="w-2 h-2 rounded-full bg-[#e11d48] animate-pulse"></span>
+            <span class="font-semibold">چاپِ اختصاصیِ ۲۸ آذر ۱۴۰۵ — تحویلِ مستقیم به صاحبِ تولد</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="saveImageBtn" type="button" class="toolbar-pill px-3.5 py-2 rounded-full text-xs font-bold text-[#fef3c7] hover:bg-[#1c1917] active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+                <span>🖼️ ذخیره به عنوانِ عکس</span>
+            </button>
+            <button id="printBtn" type="button" class="toolbar-pill px-3.5 py-2 rounded-full text-xs font-bold text-[#f5eedf] hover:bg-[#1c1917] active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+                <span>🖨️ چاپ / PDF</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- پیامِ کوتاه وضعیت ذخیره -->
+    <div id="statusToast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1c1917] text-[#fef3c7] border border-[#f5eedf]/25 text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap"></div>
+
+    <!-- ==================== بدنه‌ی اصلیِ روزنامه‌ی ۲۸ آذر ==================== -->
+    <article id="newspaperSheet" class="newsprint max-w-4xl mx-auto p-4 sm:p-8 md:p-10 border border-[#1c1917]/30 overflow-hidden">
+
+        <!-- ۱. شناسنامه و سرِ تیترِ روزنامه (Masthead) -->
+        <header class="mb-6">
+            <!-- نوار اطلاعات ریزِ بالای سرلوحه -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-bold text-[#44403c] pb-2 border-b border-[#1c1917]/35">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 bg-[#8f1d38] text-[#fdf8ee] font-extrabold tracking-wide">ویژه‌نامه‌ی فوق‌العاده</span>
+                    <span>شماره‌ی ۱۹ • سالِ اولِ نوزده‌سالگی</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span>بها: یک لبخندِ از تهِ دل</span>
+                    <span class="hidden sm:inline opacity-40">|</span>
+                    <span class="hidden sm:inline">تیراژ: فقط یک نسخه در کلِ دنیا</span>
+                </div>
+            </div>
+
+            <!-- نامِ روزنامه با نشانِ گل نرگس -->
+            <div class="py-4 sm:py-5 text-center relative">
+                <div class="flex items-center justify-center gap-3 sm:gap-5 mb-1">
+                    <!-- نشانِ گل نرگس (سمت راست) -->
+                    <svg viewBox="0 0 60 60" class="w-9 h-9 sm:w-12 sm:h-12 shrink-0 text-[#1c1917]" aria-hidden="true">
+                        <g fill="none" stroke="currentColor" stroke-width="1.5">
+                            <ellipse cx="30" cy="13" rx="6.5" ry="11" fill="#fdfaf2"/>
+                            <ellipse cx="30" cy="47" rx="6.5" ry="11" fill="#fdfaf2"/>
+                            <ellipse cx="13" cy="30" rx="11" ry="6.5" fill="#fdfaf2"/>
+                            <ellipse cx="47" cy="30" rx="11" ry="6.5" fill="#fdfaf2"/>
+                            <ellipse cx="18" cy="18" rx="6.5" ry="10.5" transform="rotate(-45 18 18)" fill="#fdfaf2"/>
+                            <ellipse cx="42" cy="42" rx="6.5" ry="10.5" transform="rotate(-45 42 42)" fill="#fdfaf2"/>
+                            <ellipse cx="42" cy="18" rx="6.5" ry="10.5" transform="rotate(45 42 18)" fill="#fdfaf2"/>
+                            <ellipse cx="18" cy="42" rx="6.5" ry="10.5" transform="rotate(45 18 42)" fill="#fdfaf2"/>
+                            <circle cx="30" cy="30" r="8" fill="#d9a036"/>
+                            <circle cx="30" cy="30" r="4" fill="#8f1d38"/>
+                        </g>
+                    </svg>
+
+                    <div>
+                        <p class="text-[10px] sm:text-xs font-extrabold tracking-[0.2em] text-[#8f1d38] uppercase mb-0.5">
+                            THE NARGES TIMES • SPECIAL EDITION
+                        </p>
+                        <h1 class="font-headline text-4xl sm:text-6xl md:text-[4.2rem] leading-none text-[#1c1917]">
+                            روزنامه‌ی ۲۸ آذر
+                        </h1>
+                    </div>
+
+                    <!-- نشانِ گل نرگس (سمت چپ) -->
+                    <svg viewBox="0 0 60 60" class="w-9 h-9 sm:w-12 sm:h-12 shrink-0 text-[#1c1917]" aria-hidden="true">
+                        <g fill="none" stroke="currentColor" stroke-width="1.5">
+                            <ellipse cx="30" cy="13" rx="6.5" ry="11" fill="#fdfaf2"/>
+                            <ellipse cx="30" cy="47" rx="6.5" ry="11" fill="#fdfaf2"/>
+                            <ellipse cx="13" cy="30" rx="11" ry="6.5" fill="#fdfaf2"/>
+                            <ellipse cx="47" cy="30" rx="11" ry="6.5" fill="#fdfaf2"/>
+                            <ellipse cx="18" cy="18" rx="6.5" ry="10.5" transform="rotate(-45 18 18)" fill="#fdfaf2"/>
+                            <ellipse cx="42" cy="42" rx="6.5" ry="10.5" transform="rotate(-45 42 42)" fill="#fdfaf2"/>
+                            <ellipse cx="42" cy="18" rx="6.5" ry="10.5" transform="rotate(45 42 18)" fill="#fdfaf2"/>
+                            <ellipse cx="18" cy="42" rx="6.5" ry="10.5" transform="rotate(45 18 42)" fill="#fdfaf2"/>
+                            <circle cx="30" cy="30" r="8" fill="#d9a036"/>
+                            <circle cx="30" cy="30" r="4" fill="#8f1d38"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <p class="text-xs sm:text-sm font-medium text-[#44403c] mt-1.5">
+                    «نشریه‌ی مستقلِ عاشقانه، ویژه‌ی نوزده‌سالگیِ یکی‌یدونه‌ی قلبِ علی»
+                </p>
+            </div>
+
+            <!-- نوارِ تاریخ و وضعیتِ هواشناسی -->
+            <div class="double-rule-both py-2.5 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-[#1c1917]">
+                <span>شنبه ۲۸ آذر ۱۴۰۵ — ۱۹ دسامبر ۲۰۲۶</span>
+                <span class="text-[#8f1d38]">✦ سردبیر و خبرنگارِ ویژه: علی ✦</span>
+                <span>هوای دلِ علی: ۱۰۰٪ آفتابی با دلتنگیِ شدید ☀️</span>
+            </div>
+        </header>
+
+        <!-- ۲. تیتر یکِ صفحه اول (Banner Headline) -->
+        <section class="relative text-center pb-5 mb-6 border-b-2 border-[#1c1917]">
+            <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-black text-[#8f1d38] mb-2">
+                <span>● خبرِ فوریِ سراسری</span>
+                <span class="opacity-40">•</span>
+                <span>تاییدشده توسط کارشناسانِ قلب و احساسات</span>
+            </div>
+
+            <h2 class="font-headline text-3xl sm:text-5xl md:text-[3.4rem] leading-[1.2] text-[#1c1917] mb-3">
+                ۲۸ آذر رسماً به نامِ «نرگس سیفی» ثبت شد!
+            </h2>
+
+            <p class="max-w-2xl mx-auto text-sm sm:text-base font-semibold text-[#44403c] leading-relaxed">
+                با شروعِ رسمیِ فصلِ ۱۹ سالگی، گزارش‌ها حاکی از آن است که عطرِ گل نرگس همه‌جا را پر کرده و یک پسرِ خوش‌شانس از دیشب تا الان هنوز لبخندش جمع نشده است.
+            </p>
+
+            <!-- مُهرِ قرمزِ تایید که با کلیک روی دکمه‌ی پایین، روی کاغذِ کرمِ صفحه‌ی اول کوبیده می‌شه! -->
+            <div id="approvedStamp" class="hidden ink-stamp mx-auto mt-4 w-fit px-4 py-2 rounded-lg text-center pointer-events-none select-none z-10">
+                <div class="text-[11px] sm:text-xs font-black tracking-wide leading-tight">تایید و امضا شد ✓</div>
+                <div class="text-[10px] sm:text-[11px] font-extrabold mt-0.5">نرگس سیفی • ۱۹ ساله</div>
+                <div class="text-[9px] font-bold opacity-85">۲۸ آذر ۱۴۰۵</div>
+            </div>
+        </section>
+
+        <!-- ۳. بدنه‌ی اصلیِ ستون‌بندی‌شده (۳ ستون روی دسکتاپ / روان و منظم روی گوشی) -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-7 pb-7 mb-7 border-b-2 border-[#1c1917]">
+
+            <!-- ستون اصلی (۸ ستون از ۱۲): عکسِ صفحه اول + گزارشِ ویژه -->
+            <div class="md:col-span-8 md:col-rule-left">
+
+                <!-- قابِ عکسِ صفحه اول (دقیقاً هم‌نسبتِ ۳:۴ عمودی با عکس کارآگاهی-مطبوعاتی بدون کراپ) -->
+                <figure class="mb-6 max-w-lg mx-auto">
+                    <div class="p-2 bg-[#fdfaf2] border-2 border-[#1c1917] relative">
+                        <div class="relative aspect-[3/4] w-full overflow-hidden bg-[#e7dcc7] flex items-center justify-center">
+                            <!-- عکس واقعی (در صورت تنظیم در CONFIG یا آپلود توسط کاربر) -->
+                            <img id="frontPagePhoto" src="" alt="عکس صفحه‌ی اول ویژه‌نامه‌ی ۱۹ سالگی نرگس" class="hidden w-full h-full object-cover object-center transition-all duration-300">
+
+                            <!-- طرحِ حکاکیِ کلاسیکِ جایگزین (وقتی عکسی انتخاب نشده) -->
+                            <div id="photoEngravingPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-5 text-center relative">
+                                <!-- قاب ظریف داخلی -->
+                                <div class="absolute inset-3 border border-[#1c1917]/30 pointer-events-none"></div>
+                                <div class="absolute inset-4 border border-dashed border-[#8f1d38]/35 pointer-events-none"></div>
+
+                                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#1c1917] bg-[#f5eedf] flex items-center justify-center mb-3 shadow-inner">
+                                    <span class="font-headline text-4xl sm:text-5xl text-[#8f1d38] leading-none pt-1">۱۹</span>
+                                </div>
+                                <p class="font-headline text-xl sm:text-2xl text-[#1c1917] mb-1">
+                                    پرتره‌ی رسمیِ صاحبِ روزنامه
+                                </p>
+                                <p class="text-[11px] sm:text-xs text-[#57534e] max-w-xs leading-relaxed mb-3">
+                                    نرگس سیفی • متولد ۲۸ آذر • زیباترین تیترِ یکِ سالِ ۱۴۰۵
+                                </p>
+
+                                <label for="photoUploadInput" class="no-print px-4 py-1.5 rounded-full bg-[#1c1917] text-[#fef3c7] hover:bg-[#8f1d38] text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5">
+                                    <span>📷 گذاشتنِ عکسِ دلخواه روی صفحه‌ی اول</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- کنترل‌های زیر عکس (تغییر فیلتر کلاسیک/رنگی، تعویض عکس و بازگشت به عکس اصلی) -->
+                        <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#44403c] px-1">
+                            <figcaption id="photoCaption" class="font-semibold italic">
+                                تصویرِ شماره ۱: دلیلِ اصلیِ لبخندِ بی‌وقفه‌ی سردبیر از ۴ مهر تا همین لحظه.
+                            </figcaption>
+
+                            <div class="no-print flex flex-wrap items-center gap-1.5">
+                                <button id="cycleFilterBtn" type="button" class="hidden px-2.5 py-0.5 rounded border border-[#1c1917]/40 hover:bg-[#1c1917] hover:text-[#f5eedf] text-[10px] font-bold transition cursor-pointer">
+                                    افکت: اصلی
+                                </button>
+                                <label id="changePhotoLabel" for="photoUploadInput" class="hidden px-2.5 py-0.5 rounded bg-[#1c1917] text-[#fef3c7] hover:bg-[#8f1d38] text-[10px] font-bold transition cursor-pointer">
+                                    📷 تغییر عکس
+                                </label>
+                                <button id="resetPhotoBtn" type="button" class="hidden px-2.5 py-0.5 rounded border border-[#8f1d38]/50 text-[#8f1d38] hover:bg-[#8f1d38] hover:text-white text-[10px] font-bold transition cursor-pointer">
+                                    ↩️ عکسِ اصلی
+                                </button>
+                                <input id="photoUploadInput" type="file" accept="image/*" class="hidden">
+                            </div>
+                        </div>
+                    </div>
+                </figure>
+
+                <!-- گزارشِ ویژه (Main Article) -->
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-0.5 bg-[#1c1917] text-[#f5eedf] text-[10px] font-bold">گزارشِ ویژه</span>
+                        <span class="text-xs font-bold text-[#78716c]">سرویسِ دل‌نوشته و آمارهای دقیق</span>
+                    </div>
+
+                    <h3 class="font-headline text-2xl sm:text-3xl text-[#1c1917] leading-snug mb-3">
+                        از ۴ مهر تا امروز؛ بررسیِ علمیِ اینکه چطور یه نفر از راهِ دور شد همه‌کسِ علی
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px] sm:text-sm leading-7 text-[#292524] text-justify">
+                        <p>
+                            <span class="float-right font-headline text-4xl leading-[0.85] text-[#8f1d38] pl-2 pt-1">ب</span>
+                            ر اساسِ اسنادِ محرمانه‌ای که از تاریخِ <strong>۴ مهر ۱۴۰۵</strong> به دستِ تحریریه‌ی ما رسیده، هیچ پژوهشگری هنوز نتوانسته توضیح بدهد چطور «نرگس سیفی» بدونِ هیچ تلاشِ اضافه‌ای، فقط با خودِ واقعی‌اش، همه‌ی معادلاتِ زندگیِ یک نفر را زیرورو کرده است. منابعِ آگاه تایید می‌کنند که از همان روزهای اول، نرگس به سرعت تبدیل به اولین کسی شده که علی دلش می‌خواهد همه‌چیز را برایش تعریف کند و همچنین آخرین فکر آخر شب او است.
+                        </p>
+
+                        <p>
+                            کارشناسان درباره‌ی «فاصله‌ی جغرافیایی» نیز تحقیقِ مفصلی انجام داده‌اند؛ نتیجه‌ی نهاییِ این پژوهش که در یک جمله خلاصه شده، جالبِ توجه است: <em>فاصله فقط روی نقشه عدد دارد، وگرنه در عمل، نرگس از هر کسِ دیگری به قلبِ علی نزدیک‌تر است.</em> در ادامه‌ی این گزارش آمده است که حتی دلخوری‌ها و قهرهای نازِ دخترانه‌ی او نه تنها از این علاقه کم نکرده، بلکه میزانِ قربون‌صدقه رفتنِ سردبیر را به سطحِ بی‌سابقه‌ای رسانده است.
+                        </p>
+                    </div>
+
+                    <!-- نقل‌قولِ کادردار (Pull Quote) -->
+                    <blockquote class="my-5 p-4 bg-[#efe5d0] border-r-4 border-[#8f1d38] border-y border-l border-[#1c1917]/20">
+                        <p class="text-sm sm:text-base font-extrabold text-[#1c1917] leading-relaxed mb-1.5">
+                            «راستشو بخوای، برای من دیگه هیچ معیاری جز “نرگس سیفی بودن” معنی نداره. دلم می‌خواست ۱۹ سالگیت جوری شروع شه که هیچ‌وقت از یادت نره؛ تولدت مبارک دخترِ من.»
+                        </p>
+                        <footer class="text-xs font-bold text-[#8f1d38] text-left">
+                            — بخشی از گفت‌وگوی اختصاصی با علی، شبِ ۲۸ آذر
+                        </footer>
+                    </blockquote>
+
+                    <!-- نوارِ آمار و ارقامِ ۱۹ سالگی (By The Numbers) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+                        <div class="p-3 bg-[#fdfaf2] border border-[#1c1917]/35 text-center">
+                            <div class="font-headline text-2xl sm:text-3xl text-[#8f1d38] leading-none mb-1">۱۹</div>
+                            <div class="text-[11px] font-bold text-[#44403c]">عدد مورد علاقه علی امسال</div>
+                        </div>
+                        <div class="p-3 bg-[#fdfaf2] border border-[#1c1917]/35 text-center">
+                            <div id="daysTogetherStat" class="font-headline text-2xl sm:text-3xl text-[#1c1917] leading-none mb-1">۸۴+</div>
+                            <div class="text-[11px] font-bold text-[#44403c]">روز از ۴ مهرِ طلایی</div>
+                        </div>
+                        <div class="p-3 bg-[#fdfaf2] border border-[#1c1917]/35 text-center">
+                            <div class="font-headline text-2xl sm:text-3xl text-[#9a6b16] leading-none mb-1">۱۰۰٪</div>
+                            <div class="text-[11px] font-bold text-[#44403c]">تسلط بر قلبِ علی</div>
+                        </div>
+                        <div class="p-3 bg-[#fdfaf2] border border-[#1c1917]/35 text-center">
+                            <div class="font-headline text-2xl sm:text-3xl text-[#8f1d38] leading-none mb-1">∞</div>
+                            <div class="text-[11px] font-bold text-[#44403c]">دلیل برای دوست‌داشتنت</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ستون کناری (۴ ستون از ۱۲): خبرهای کوتاه + فالِ تعاملیِ ۱۹ سالگی + بخشِ مُهرِ تایید -->
+            <aside class="md:col-span-4 flex flex-col gap-6">
+
+                <!-- باکسِ هواشناسیِ اختصاصی -->
+                <div class="p-4 bg-[#efe5d0] border-2 border-[#1c1917]">
+                    <div class="flex items-center justify-between border-b border-[#1c1917]/30 pb-2 mb-2.5">
+                        <h3 class="font-headline text-lg text-[#1c1917]">هواشناسیِ ویژه‌ی امروز</h3>
+                        <span class="text-base">🌤️</span>
+                    </div>
+                    <ul class="space-y-2 text-xs leading-relaxed text-[#292524]">
+                        <li class="flex justify-between gap-2 border-b border-dotted border-[#1c1917]/25 pb-1.5">
+                            <span class="font-bold">آسمونِ دلِ علی:</span>
+                            <span class="text-[#8f1d38] font-extrabold">۱۰۰٪ آفتابی و عاشق</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dotted border-[#1c1917]/25 pb-1.5">
+                            <span class="font-bold">احتمالِ دلتنگی:</span>
+                            <span class="font-bold">بسیار شدید (۹۹٪)</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span class="font-bold">دمای چتِ امشب:</span>
+                            <span class="font-bold">گرم، صمیمی و تا دیر‌وقت</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ستونِ «خبرهای کوتاه و فوری» -->
+                <div class="border-t-2 border-[#1c1917] pt-3">
+                    <h3 class="font-headline text-xl text-[#8f1d38] mb-3 flex items-center gap-1.5">
+                        <span>✦</span>
+                        <span>تیتـرهای کوتاهِ امروز</span>
+                    </h3>
+
+                    <div class="space-y-3.5 text-xs leading-6 text-[#292524]">
+                        <div class="pb-3 border-b border-[#1c1917]/20">
+                            <h4 class="font-extrabold text-[13px] text-[#1c1917] mb-1">
+                                رکوردشکنیِ نرگس در بازیِ اختصاصیِ آسمون!
+                            </h4>
+                            <p class="text-[#44403c]">
+                                گزارش‌های دریافتی نشان می‌دهد صاحبِ تولد با پرش‌های حرفه‌ای در بازی «پرشِ نرگس تا بی‌نهایت»، کار را برای علی بسیار سخت کرده است.
+                            </p>
+                        </div>
+
+                        <div class="pb-3 border-b border-[#1c1917]/20">
+                            <h4 class="font-extrabold text-[13px] text-[#1c1917] mb-1">
+                                کمیاب شدنِ گل نرگس در بازارهای کشور
+                            </h4>
+                            <p class="text-[#44403c]">
+                                فروشندگان اعلام کردند از صبحِ ۲۸ آذر، هر شاخه گل نرگسی که به بازار آمده، فقط یادآورِ یک اسم بوده است.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-extrabold text-[13px] text-[#1c1917] mb-1">
+                                بخشنامه‌ی جدید درباره‌ی قهرهای ناز
+                            </h4>
+                            <p class="text-[#44403c]">
+                                طبقِ ماده‌ی ۱۹ قانونِ اختصاصیِ ما، هرگونه قهرِ ناز در روزِ تولد با «بیا بغلللللل» و قربون‌صدقه پاسخ داده می‌شود.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ستونِ تعاملیِ «فالِ ۱۹ سالگی» -->
+                <div class="p-4 bg-[#fdfaf2] border-2 border-[#1c1917] relative">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-black px-2 py-0.5 bg-[#9a6b16] text-[#fdfaf2]">ستونِ طالع‌بینی</span>
+                        <span id="fortuneCounter" class="text-[10px] font-bold text-[#78716c]">فالِ ۱ از ۱۰</span>
+                    </div>
+
+                    <h3 class="font-headline text-xl text-[#1c1917] mb-2">
+                        فالِ اختصاصیِ ۱۹ سالگی ✨
+                    </h3>
+
+                    <p id="fortuneText" class="text-xs sm:text-[13px] leading-6 text-[#292524] min-h-[5.5rem] mb-3.5 fortune-anim">
+                        در سالِ ۱۹ سالگی، یکی از قشنگ‌ترین آرزوهایی که دیشب فرستادی به آسمون، خیلی زودتر از چیزی که فکرشو می‌کنی واقعی می‌شه؛ لبخندت رو آماده نگه دار!
+                    </p>
+
+                    <button id="nextFortuneBtn" type="button" class="no-print w-full py-2 px-3 bg-[#1c1917] hover:bg-[#8f1d38] text-[#fef3c7] text-xs font-extrabold transition active:scale-[0.98] cursor-pointer">
+                        باز کردنِ یه فالِ دیگه برای ۱۹ سالگی ↻
+                    </button>
+                </div>
+
+                <!-- دکمه‌ی کوبیدنِ مُهرِ تاییدِ صاحبِ روزنامه -->
+                <div class="no-print p-3.5 bg-[#efe5d0]/90 border border-[#8f1d38]/40 text-center">
+                    <p class="text-[11px] font-bold text-[#44403c] mb-2">
+                        اگه ویژه‌نامه‌ی امروزت رو خوندی و تاییدش می‌کنی، مُهرِت رو بزن روش:
+                    </p>
+                    <button id="stampBtn" type="button" class="w-full py-2.5 px-3 bg-[#8f1d38] hover:bg-[#70142a] text-[#fdf8ee] text-xs font-black tracking-wide transition active:scale-95 cursor-pointer">
+                        🖋️ زدنِ مُهرِ تاییدِ «نرگس سیفی»
+                    </button>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ۴. بخشِ «آگهی‌های نیازمندی و بُنِ قیچی‌کردنی» (Classifieds) -->
+        <section>
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 class="font-headline text-2xl text-[#1c1917]">
+                    آگهی‌های نیازمندی و تبریکاتِ ویژه
+                </h3>
+                <span class="h-px flex-1 bg-[#1c1917]/30"></span>
+                <span class="text-[10px] sm:text-xs font-bold text-[#78716c]">صفحه‌ی آخرِ امروز</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <!-- آگهی ۱ -->
+                <div class="p-3.5 bg-[#fdfaf2] border border-[#1c1917] flex flex-col justify-between">
+                    <div>
+                        <div class="text-[11px] font-black text-[#8f1d38] border-b border-[#1c1917]/20 pb-1 mb-2">
+                            ● نیازمندیِ بسیار فوری
+                        </div>
+                        <h4 class="font-extrabold text-xs text-[#1c1917] mb-1">نیازمندِ فوریِ صدای خنده‌ی نرگس!</h4>
+                        <p class="text-[11.5px] leading-5 text-[#44403c]">
+                            به علتِ افتِ شدیدِ انرژیِ سردبیر در نبودِ ویس‌های روزانه، ارسالِ فوریِ حداقل یک ویس یا لبخندِ واقعی جهتِ احیای قلبِ علی اکیداً درخواست می‌شود.
+                        </p>
+                    </div>
+                    <div class="text-[10px] font-bold text-[#78716c] mt-2.5 pt-1.5 border-t border-dotted border-[#1c1917]/25">
+                        آدرس ارسال: چت تلگرام
+                    </div>
+                </div>
+
+                <!-- آگهی ۲ -->
+                <div class="p-3.5 bg-[#fdfaf2] border border-[#1c1917] flex flex-col justify-between">
+                    <div>
+                        <div class="text-[11px] font-black text-[#9a6b16] border-b border-[#1c1917]/20 pb-1 mb-2">
+                            ● آگهیِ مفقودی و مژدگانی
+                        </div>
+                        <h4 class="font-extrabold text-xs text-[#1c1917] mb-1">دلِ علی پیدا شد!</h4>
+                        <p class="text-[11.5px] leading-5 text-[#44403c]">
+                            دلِ نامبرده از تاریخ ۴ مهر مفقود شده بود که خوشبختانه حوالیِ خنده‌های نرگس پیدا شد. یابنده اصلاً لازم نیست پس بدهد، مالِ خودش!
+                        </p>
+                    </div>
+                    <div class="text-[10px] font-bold text-[#78716c] mt-2.5 pt-1.5 border-t border-dotted border-[#1c1917]/25">
+                        مالکِ دائمی: نرگس سیفی
+                    </div>
+                </div>
+
+                <!-- آگهی ۳: بُنِ قیچی‌کردنیِ روزنامه -->
+                <div class="p-3.5 clip-coupon relative flex flex-col justify-between">
+                    <span class="absolute -top-2.5 left-3 bg-[#f5eedf] px-1 text-xs text-[#8f1d38]">✂️</span>
+                    <div>
+                        <div class="text-[11px] font-black text-[#8f1d38] mb-1.5">
+                            کد طلاییِ ۱۹ سالگی
+                        </div>
+                        <p class="text-[11.5px] leading-5 text-[#1c1917] font-semibold">
+                            دارنده‌ی این کد مطبوعاتی حق دارد هر روزی که خواست، بدونِ هیچ اعتراضی فیلم، بازی یا موضوعِ چتِ روز رو ۱۰۰٪ خودش انتخاب کند!
+                        </p>
+                    </div>
+                    <div class="text-[10px] font-extrabold text-[#8f1d38] mt-2.5 pt-1.5 border-t border-dashed border-[#8f1d38]/45">
+                        کدِ اعتبار: NARGES-19 • بدونِ انقضا
+                    </div>
+                </div>
+
+                <!-- آگهی ۴: تبریکِ رسمیِ هیئت تحریریه -->
+                <div class="p-3.5 bg-[#1c1917] text-[#f5eedf] border border-[#1c1917] flex flex-col justify-between text-center">
+                    <div>
+                        <div class="text-[10px] font-bold text-[#fde68a] tracking-widest mb-1.5">
+                            ✦ تبریکِ ویژه‌ی تحریریه ✦
+                        </div>
+                        <h4 class="font-headline text-xl text-[#fef3c7] leading-snug mb-1.5">
+                            ۱۹ سالگیت مبارک قشنگِ من!
+                        </h4>
+                        <p class="text-[11.5px] leading-5 text-[#e7dcc7]">
+                            همه‌ی دنیام توی یه کلمه خلاصه شده: نرگس. خیلی دوست دارم....
+                        </p>
+                    </div>
+                    <div class="text-[11px] font-black text-[#fde68a] mt-2.5 pt-1.5 border-t border-[#f5eedf]/20">
+                        با تمامِ قلبم — علی 💛
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- فوترِ کلاسیکِ پایینِ صفحه -->
+        <footer class="mt-7 pt-3 border-t-2 border-[#1c1917] flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-bold text-[#57534e]">
+            <span>چاپِ اختصاصیِ روزنامه‌ی ۲۸ آذر • تمامِ حقوق برای دلِ نرگس و علی محفوظ است</span>
+            <span>چاپِ اول: ۲۸ آذر ۱۴۰۵ — تا ابد موندگار</span>
+        </footer>
+    </article>
+
+    <script>
+        /* =========================================================================
+           تنظیمات مرکزی روزنامه (برای شخصی‌سازی خیلی سریع)
+           فایل عکسِ پیش‌فرض رو با اسمِ دقیقِ narges.jpg کنار همین فایل HTML
+           توی گیت‌هاب آپلود کن (یا اسمش رو همین پایین تغییر بده).
+           ========================================================================= */
+        const PAPER_CONFIG = {
+            mainPhoto: "narges.jpg",
+            metDateISO: "2026-09-26T00:00:00+03:30", // ۴ مهر ۱۴۰۵
+            fortunes: [
+                "در سالِ ۱۹ سالگی، یکی از قشنگ‌ترین آرزوهایی که دیشب فرستادی به آسمون، خیلی زودتر از چیزی که فکرشو می‌کنی واقعی می‌شه؛ لبخندت رو آماده نگه دار!",
+                "طالعِ ۲۸ آذر می‌گه امسال هر وقت دلت گرفت، فقط یه پیام یا یه زنگ با آرامشِ واقعی فاصله داری—و یه نفر همیشه گوش‌به‌زنگِ توئه.",
+                "ستاره‌ها تایید کردن که امسال تعدادِ خنده‌های از تهِ دلت رکورد می‌زنه؛ مخصوصاً وسطِ حرف‌های نصفه‌شبی که قرار بود «فقط ۵ دقیقه» طول بکشن!",
+                "پیش‌بینیِ مطبوعاتیِ ۱۹ سالگی: فاصله‌ها بالاخره کم میارن و اون اولین قرارِ حضوری و قهوه، از همه تصوراتِ الانمون هم قشنگ‌تر از آب درمیاد.",
+                "توی این سالِ جدیدت، هر چی که قبلاً باعثِ استرس یا غصه‌ت بوده آروم‌آروم کمرنگ می‌شه و جاشو یه حسِ امنیت و خیالِ راحت می‌گیره.",
+                "کارشناسانِ طالع‌بینیِ ما میگن امسال هر چی بیشتر خودِ واقعی و بی‌ریای «نرگس سیفی» باشی، درهای قشنگ‌تری به روت باز می‌شه.",
+                "یه خبرِ خوبِ غافلگیرکننده توی راهِ نوزده‌سالگیته—از اونایی که وسطِ روز یهو با ذوق میای تعریفش میکنی و حالِ جفتمون رو خوب میکنی!",
+                "فالِ امروزت می‌گه اگه امروز یه کم ناز کنی یا قهر کنی، مجازاتت فقط دو برابر قربون‌صدقه و بغلِ فوریه!",
+                "توی ۱۹ سالگی، انقدر قشنگ می‌درخشی که خورشیدم بهت حسودی میکنه—یادت نره چقدر برام باارزشی دخترِ من.",
+                "آخریش از همه‌ش مهم‌تره: تا آخرِ ۱۹ سالگی و سال‌های بعدش، یه نفر هست که بی‌نهایت دوستت داره و پشتت وایساده. خیالت تخت 💛"
+            ]
+        };
+
+        /* =========================================================================
+           تبدیل اعداد به فارسی و محاسبه‌ی روزهای از ۴ مهر ۱۴۰۵
+           ========================================================================= */
+        const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        function toFa(n) {
+            return String(n).replace(/\d/g, d => faDigits[Number(d)]);
+        }
+
+        function updateDaysTogether() {
+            const met = new Date(PAPER_CONFIG.metDateISO);
+            const now = new Date();
+            const days = Math.max(1, Math.floor((now - met) / (1000 * 60 * 60 * 24)));
+            const el = document.getElementById('daysTogetherStat');
+            if (el) el.textContent = `${toFa(days)}+`;
+        }
+        updateDaysTogether();
+
+        /* =========================================================================
+           مدیریت عکس صفحه‌ی اول + فیلترهای مطبوعاتی + تعویض و بازگشت به عکسِ اصلی
+           ========================================================================= */
+        const frontPagePhoto = document.getElementById('frontPagePhoto');
+        const photoPlaceholder = document.getElementById('photoEngravingPlaceholder');
+        const photoUploadInput = document.getElementById('photoUploadInput');
+        const cycleFilterBtn = document.getElementById('cycleFilterBtn');
+        const changePhotoLabel = document.getElementById('changePhotoLabel');
+        const resetPhotoBtn = document.getElementById('resetPhotoBtn');
+
+        const photoFilters = [
+            { cls: '', label: 'افکت: اصلی' },
+            { cls: 'photo-vintage', label: 'افکت: کهنه و سپیا' },
+            { cls: 'photo-bw', label: 'افکت: پرکنتراست' }
+        ];
+        let filterIdx = 0;
+        let hasDefaultPhoto = false;
+        let showingDefaultPhoto = false;
+        let photoLoadToken = 0;
+
+        function showPhoto(src, isDefault = false) {
+            photoLoadToken += 1;
+            const currentToken = photoLoadToken;
+            showingDefaultPhoto = isDefault;
+
+            frontPagePhoto.dataset.loadToken = String(currentToken);
+            frontPagePhoto.src = src;
+            frontPagePhoto.classList.remove('hidden');
+            photoPlaceholder.classList.add('hidden');
+            cycleFilterBtn.classList.remove('hidden');
+            changePhotoLabel.classList.remove('hidden');
+
+            if (!isDefault && hasDefaultPhoto) {
+                resetPhotoBtn.classList.remove('hidden');
+            } else {
+                resetPhotoBtn.classList.add('hidden');
+            }
+        }
+
+        frontPagePhoto.addEventListener('load', () => {
+            if (Number(frontPagePhoto.dataset.loadToken) !== photoLoadToken) return;
+            if (showingDefaultPhoto) {
+                hasDefaultPhoto = true;
+            }
+        });
+
+        frontPagePhoto.addEventListener('error', () => {
+            if (Number(frontPagePhoto.dataset.loadToken) !== photoLoadToken) return;
+            if (showingDefaultPhoto) {
+                hasDefaultPhoto = false;
+                showingDefaultPhoto = false;
+                frontPagePhoto.classList.add('hidden');
+                photoPlaceholder.classList.remove('hidden');
+                cycleFilterBtn.classList.add('hidden');
+                changePhotoLabel.classList.add('hidden');
+                resetPhotoBtn.classList.add('hidden');
+            } else {
+                showToast('بارگذاری این عکس انجام نشد؛ لطفاً یه عکس دیگه انتخاب کن');
+            }
+        });
+
+        // تلاش برای بارگذاری عکس پیش‌فرض کنار فایل (narges.jpg)
+        if (PAPER_CONFIG.mainPhoto && PAPER_CONFIG.mainPhoto.trim() !== '') {
+            showPhoto(PAPER_CONFIG.mainPhoto.trim(), true);
+        }
+
+        // انتخاب عکس دلخواه از گالری یا سیستم
+        photoUploadInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            try {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    if (ev.target && ev.target.result) {
+                        showPhoto(ev.target.result, false);
+                        showToast('عکست رفت رو صفحه‌ی اولِ روزنامه! 📰✨');
+                    }
+                };
+                reader.onerror = () => {
+                    const fallbackUrl = URL.createObjectURL(file);
+                    showPhoto(fallbackUrl, false);
+                    showToast('عکست رفت رو صفحه‌ی اولِ روزنامه! 📰✨');
+                };
+                reader.readAsDataURL(file);
+            } catch (err) {
+                const fallbackUrl = URL.createObjectURL(file);
+                showPhoto(fallbackUrl, false);
+                showToast('عکست رفت رو صفحه‌ی اولِ روزنامه! 📰✨');
+            } finally {
+                photoUploadInput.value = '';
+            }
+        });
+
+        resetPhotoBtn.addEventListener('click', () => {
+            if (PAPER_CONFIG.mainPhoto && PAPER_CONFIG.mainPhoto.trim() !== '') {
+                showPhoto(PAPER_CONFIG.mainPhoto.trim(), true);
+                showToast('عکسِ اصلیِ صفحه‌ی اول برگشت! 📰');
+            }
+        });
+
+        cycleFilterBtn.addEventListener('click', () => {
+            filterIdx = (filterIdx + 1) % photoFilters.length;
+            frontPagePhoto.classList.remove('photo-vintage', 'photo-bw');
+            const f = photoFilters[filterIdx];
+            if (f.cls) frontPagePhoto.classList.add(f.cls);
+            cycleFilterBtn.textContent = f.label;
+        });
+
+        /* =========================================================================
+           ستونِ تعاملیِ فالِ ۱۹ سالگی (ورق زدنِ ۱۰ فالِ اختصاصی)
+           ========================================================================= */
+        const fortuneText = document.getElementById('fortuneText');
+        const fortuneCounter = document.getElementById('fortuneCounter');
+        const nextFortuneBtn = document.getElementById('nextFortuneBtn');
+        let fortuneIdx = 0;
+
+        nextFortuneBtn.addEventListener('click', () => {
+            fortuneIdx = (fortuneIdx + 1) % PAPER_CONFIG.fortunes.length;
+            fortuneText.classList.remove('fortune-anim');
+            void fortuneText.offsetWidth;
+            fortuneText.textContent = PAPER_CONFIG.fortunes[fortuneIdx];
+            fortuneText.classList.add('fortune-anim');
+            fortuneCounter.textContent = `فالِ ${toFa(fortuneIdx + 1)} از ${toFa(PAPER_CONFIG.fortunes.length)}`;
+        });
+
+        /* =========================================================================
+           کوبیدنِ مُهرِ قرمزِ تاییدِ صاحبِ روزنامه (با افکت صوتی و انیمیشن)
+           ========================================================================= */
+        const stampBtn = document.getElementById('stampBtn');
+        const approvedStamp = document.getElementById('approvedStamp');
+
+        function playStampSound() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                const audioCtx = new AC();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(48, audioCtx.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.18);
+            } catch (err) {
+                // نادیده گرفتن خطای صوتی در صورت محدودیت مرورگر
+            }
+        }
+
+        stampBtn.addEventListener('click', () => {
+            approvedStamp.classList.remove('hidden', 'stamped');
+            void approvedStamp.offsetWidth;
+            approvedStamp.classList.add('stamped');
+            playStampSound();
+            stampBtn.textContent = '✓ مُهرِ تایید روی صفحه‌ی اول کوبیده شد!';
+            showToast('ویژه‌نامه‌ی ۲۸ آذر با مُهرِ «نرگس سیفی» رسمی شد! 🖋️✨');
+            approvedStamp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        /* =========================================================================
+           ذخیره روزنامه به عنوان عکس (پوستر) و دکمه‌ی چاپ/PDF
+           ========================================================================= */
+        const saveImageBtn = document.getElementById('saveImageBtn');
+        const printBtn = document.getElementById('printBtn');
+        const newspaperSheet = document.getElementById('newspaperSheet');
+        const statusToast = document.getElementById('statusToast');
+        let toastTimer = null;
+
+        function showToast(msg) {
+            statusToast.textContent = msg;
+            statusToast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                statusToast.style.opacity = '0';
+            }, 3400);
+        }
+
+        printBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        saveImageBtn.addEventListener('click', async () => {
+            if (typeof html2canvas === 'undefined') {
+                showToast('در حال باز کردنِ صفحه‌ی ذخیره/چاپ PDF...');
+                setTimeout(() => window.print(), 400);
+                return;
+            }
+
+            const originalText = saveImageBtn.innerHTML;
+            saveImageBtn.innerHTML = '<span>⏳ در حال آماده‌سازی پوستر...</span>';
+            saveImageBtn.disabled = true;
+
+            try {
+                const canvas = await html2canvas(newspaperSheet, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#f5eedf',
+                    ignoreElements: (el) => el.classList && el.classList.contains('no-print')
+                });
+                const link = document.createElement('a');
+                link.download = 'Narges-Times-28-Azar.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('پوسترِ روزنامه‌ی ۲۸ آذر ذخیره شد! 🖼️✨');
+            } catch (err) {
+                showToast('برای ذخیره، گزینه‌ی چاپ / Save as PDF رو بزن 💛');
+                setTimeout(() => window.print(), 500);
+            } finally {
+                saveImageBtn.innerHTML = originalText;
+                saveImageBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
